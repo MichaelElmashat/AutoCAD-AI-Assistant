@@ -1,0 +1,55 @@
+name: Bug Report
+description: Report a bug, crash, AutoLISP error, or UI issue in CAD AI Studio Pro
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue! Please provide your AutoCAD environment details so we can reproduce and fix it quickly.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly, including any error message shown in the AI chat or AutoCAD command line.
+      placeholder: e.g. Running QA/QC Audit threw an exception when scanning nested XREFs...
+    validations:
+      required: true
+  - type: dropdown
+    id: autocad_version
+    attributes:
+      label: AutoCAD / Civil 3D Version
+      options:
+        - AutoCAD 2020 - 2024 (.NET Framework 4.7.2 / 4.8)
+        - AutoCAD 2025 - 2026+ (.NET 8.0)
+        - Civil 3D 2020 - 2024
+        - Civil 3D 2025 - 2026+
+    validations:
+      required: true
+  - type: dropdown
+    id: provider
+    attributes:
+      label: AI Provider (if applicable)
+      options:
+        - N/A (Local Zero-API Office Tool)
+        - OpenRouter (Free / Paid)
+        - Google Gemini
+        - OpenAI
+  - type: dropdown
+    id: code_profile
+    attributes:
+      label: Active Building Code Profile
+      options:
+        - INTL (International)
+        - EGYPT (ECP 203 / Law 119)
+        - SAUDI (SBC)
+        - USA (IBC / NEC)
+        - UAE (Dubai Building Code)
+        - EURO (Eurocode 2 / BS 7671)
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      description: Include the prompt or tool clicked and drawing units (Meters, Millimeters, Feet, etc.).
+    validations:
+      required: true

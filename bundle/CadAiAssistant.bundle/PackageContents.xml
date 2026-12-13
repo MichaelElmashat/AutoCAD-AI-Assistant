@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage
+    SchemaVersion="1.0"
+    AppVersion="1.0.0"
+    Author="Eng. Michael Elmashat"
+    ProductCode="{9F39B5BF-341C-437C-ABB1-48637E58465E}"
+    Name="CAD AI Assistant"
+    Description="Integrated AI Multi-Disciplinary Engineering Assistant for AutoCAD 2020-2026"
+    Icon="./Resources/Icon.png">
+  <CompanyDetails Name="Eng. Michael Elmashat" Url="https://github.com/michaelelmashat" />
+
+  <!-- AutoCAD 2020 - 2024 (.NET Framework 4.7 / 4.8) -->
+  <Components Description="AutoCAD and Civil 3D 2020-2024 (.NET Framework)">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*|Civil3D*" SeriesMin="R23.1" SeriesMax="R24.3" />
+    <ComponentEntry
+        AppName="CadAiAssistant"
+        Version="1.0.0"
+        ModuleName="./Contents/net48/CadAiAssistant.dll"
+        AppType=".Net"
+        LoadOnAutoCADStartup="True"
+        LoadOnCommandInvocation="True">
+      <Commands GroupName="AICAD_COMMANDS">
+        <Command Local="AICAD" Global="AICAD" />
+        <Command Local="AICAD_CONFIG" Global="AICAD_CONFIG" />
+      </Commands>
+    </ComponentEntry>
+  </Components>
+
+  <!-- AutoCAD 2025 - 2026+ (.NET 8) -->
+  <Components Description="AutoCAD and Civil 3D 2025+ (.NET 8)">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*|Civil3D*" SeriesMin="R25.0" SeriesMax="R26.0" />
+    <ComponentEntry
+        AppName="CadAiAssistant_NET8"
+        Version="1.0.0"
+        ModuleName="./Contents/net8/CadAiAssistant.dll"
+        AppType=".Net"
+        LoadOnAutoCADStartup="True"
+        LoadOnCommandInvocation="True">
+      <Commands GroupName="AICAD_COMMANDS">
+        <Command Local="AICAD" Global="AICAD" />
+        <Command Local="AICAD_CONFIG" Global="AICAD_CONFIG" />
+      </Commands>
+    </ComponentEntry>
+  </Components>
+</ApplicationPackage>

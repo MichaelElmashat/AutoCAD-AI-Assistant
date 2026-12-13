@@ -1,0 +1,34 @@
+# Build & IDE Artifacts
+bin/
+obj/
+*.user
+*.suo
+*.sln.docstates
+.vs/
+.vscode/
+.idea/
+
+# Compiled binaries, packages & release archives (built via build.ps1 / GitHub Actions Releases)
+*.dll
+*.exe
+*.pdb
+*.zip
+*.nupkg
+
+# Local distribution & scratch folders
+dist/
+_test*/
+*.lsp
+*.log
+*.tmp
+
+# Promotional video script & subtitle scratch files (kept local only)
+PROMO_VIDEO_SCRIPT.md
+*.srt
+
+# OS & Secrets
+Thumbs.db
+Desktop.ini
+.DS_Store
+config.json
+*.env

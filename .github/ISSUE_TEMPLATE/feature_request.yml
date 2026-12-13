@@ -1,0 +1,29 @@
+name: Feature Request
+description: Suggest a new CAD command, building code rule, or engineering workflow
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Summary
+      description: Clearly describe the engineering workflow, AutoCAD tool, or building code standard you would like added.
+    validations:
+      required: true
+  - type: dropdown
+    id: discipline
+    attributes:
+      label: Engineering Discipline
+      options:
+        - Architectural
+        - Electrical / MEP
+        - Structural / Concrete & Steel
+        - Mechanical / HVAC / Fire
+        - Civil Infrastructure / Survey
+        - Technical Office (BOQ / QA-QC / Layouts)
+        - UI / UX / AI Providers
+  - type: textarea
+    id: details
+    attributes:
+      label: Expected CAD Output or Behavior
+      description: Describe layers, schedules, blocks, or standards this feature should follow.

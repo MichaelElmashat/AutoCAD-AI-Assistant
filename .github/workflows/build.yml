@@ -1,0 +1,71 @@
+name: Build & Release AutoCAD 2020-2026+
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-verify:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore NuGet Packages (AutoCAD.NET 23.1.0 & 25.0.1)
+        run: dotnet restore CadAiAssistant.csproj
+
+      - name: Build AutoCAD 2020-2024 Target (net472)
+        run: dotnet build CadAiAssistant.csproj -c Release -f net472 --no-restore
+
+      - name: Build AutoCAD 2025-2026+ Target (net8.0-windows)
+        run: dotnet build CadAiAssistant.csproj -c Release -f net8.0-windows --no-restore
+
+      - name: Sync Compiled Binaries & Verify Bundle Integrity
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Path "bundle\CadAiAssistant.bundle\Contents\net48" -Force | Out-Null
+          New-Item -ItemType Directory -Path "bundle\CadAiAssistant.bundle\Contents\net8" -Force | Out-Null
+
+          $dll472 = Get-ChildItem "bin\Release\net472\CadAiAssistant.dll","bin\x64\Release\net472\CadAiAssistant.dll" -ErrorAction SilentlyContinue | Select-Object -First 1
+          $dllNet8 = Get-ChildItem "bin\Release\net8.0-windows\CadAiAssistant.dll","bin\x64\Release\net8.0-windows\CadAiAssistant.dll" -ErrorAction SilentlyContinue | Select-Object -First 1
+
+          if (-not $dll472) { throw "Missing compiled net472 CadAiAssistant.dll" }
+          if (-not $dllNet8) { throw "Missing compiled net8.0-windows CadAiAssistant.dll" }
+          if (-not (Test-Path "bundle\CadAiAssistant.bundle\PackageContents.xml")) { throw "Missing PackageContents.xml" }
+          if (-not (Test-Path "bundle\CadAiAssistant.bundle\Resources\Icon.png")) { throw "Missing bundle Resources\Icon.png" }
+
+          Copy-Item $dll472.FullName "bundle\CadAiAssistant.bundle\Contents\net48\CadAiAssistant.dll" -Force
+          Copy-Item $dllNet8.FullName "bundle\CadAiAssistant.bundle\Contents\net8\CadAiAssistant.dll" -Force
+
+      - name: Package Universal Bundle ZIP
+        shell: powershell
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          Compress-Archive -Path Install.bat,Uninstall.bat,setup.ps1,README.md,README.ar.md,LICENSE,bundle -DestinationPath CadAiAssistant-Universal-2020-2025.zip -CompressionLevel Optimal
+
+      - name: Upload Universal Plugin Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CadAiAssistant-Universal-2020-2025
+          path: CadAiAssistant-Universal-2020-2025.zip
+
+      - name: Publish GitHub Release (on Version Tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: CadAiAssistant-Universal-2020-2025.zip
+          generate_release_notes: true

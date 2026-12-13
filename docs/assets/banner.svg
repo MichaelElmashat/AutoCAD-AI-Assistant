@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="CAD AI Studio Pro — AutoCAD AI Assistant">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0D12"/>
+      <stop offset="55%" stop-color="#111520"/>
+      <stop offset="100%" stop-color="#14192A"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="55%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="cyanLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="cadGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E2536" stroke-width="0.8"/>
+      <path d="M 160 0 L 0 0 0 160" fill="none" stroke="#263147" stroke-width="1.1"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas & Blueprint Grid -->
+  <rect width="1200" height="340" rx="16" fill="url(#bgGrad)"/>
+  <rect width="1200" height="340" rx="16" fill="url(#cadGrid)" opacity="0.65"/>
+
+  <!-- Ambient Glows -->
+  <circle cx="950" cy="150" r="240" fill="url(#glowBlue)"/>
+  <circle cx="170" cy="170" r="190" fill="url(#glowCyan)"/>
+
+  <!-- Outer Frame -->
+  <rect x="1.5" y="1.5" width="1197" height="337" rx="15" fill="none" stroke="#2A3348" stroke-width="1.5"/>
+
+  <!-- Decorative CAD Drafting Vector Geometry (Right Side) -->
+  <g transform="translate(835, 38)" opacity="0.92">
+    <!-- Floorplan / Grid Envelope -->
+    <rect x="0" y="0" width="305" height="264" rx="10" fill="#0F131D" stroke="#2B364E" stroke-width="1.2"/>
+    <!-- Structural Axis Grid -->
+    <line x1="35" y1="24" x2="35" y2="224" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="150" y1="24" x2="150" y2="224" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="265" y1="24" x2="265" y2="224" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="20" y1="45" x2="285" y2="45" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="20" y1="145" x2="285" y2="145" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="20" y1="205" x2="285" y2="205" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+
+    <!-- Axis Bubbles -->
+    <circle cx="35" cy="20" r="8" fill="#182032" stroke="#475569" stroke-width="1"/>
+    <text x="35" y="23.5" text-anchor="middle" font-family="'Consolas', monospace" font-size="9" fill="#94A3B8">A</text>
+    <circle cx="150" cy="20" r="8" fill="#182032" stroke="#475569" stroke-width="1"/>
+    <text x="150" y="23.5" text-anchor="middle" font-family="'Consolas', monospace" font-size="9" fill="#94A3B8">B</text>
+    <circle cx="265" cy="20" r="8" fill="#182032" stroke="#475569" stroke-width="1"/>
+    <text x="265" y="23.5" text-anchor="middle" font-family="'Consolas', monospace" font-size="9" fill="#94A3B8">C</text>
+
+    <!-- Architectural Walls (A-WALL-EXTR) -->
+    <rect x="35" y="45" width="230" height="160" fill="none" stroke="#38BDF8" stroke-width="2.4"/>
+    <line x1="150" y1="45" x2="150" y2="205" stroke="#38BDF8" stroke-width="1.8"/>
+    <line x1="150" y1="145" x2="265" y2="145" stroke="#38BDF8" stroke-width="1.8"/>
+
+    <!-- Structural Columns (S-COLS) -->
+    <rect x="31" y="41" width="8" height="8" fill="#EF4444"/>
+    <rect x="146" y="41" width="8" height="8" fill="#EF4444"/>
+    <rect x="261" y="41" width="8" height="8" fill="#EF4444"/>
+    <rect x="31" y="141" width="8" height="8" fill="#EF4444"/>
+    <rect x="146" y="141" width="8" height="8" fill="#EF4444"/>
+    <rect x="261" y="141" width="8" height="8" fill="#EF4444"/>
+    <rect x="31" y="201" width="8" height="8" fill="#EF4444"/>
+    <rect x="146" y="201" width="8" height="8" fill="#EF4444"/>
+    <rect x="261" y="201" width="8" height="8" fill="#EF4444"/>
+
+    <!-- Door Swing Arc (A-DOOR) -->
+    <line x1="150" y1="95" x2="174" y2="95" stroke="#10B981" stroke-width="1.5"/>
+    <path d="M 174 95 A 24 24 0 0 0 150 71" fill="none" stroke="#10B981" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+
+    <!-- MEP Troffer Lights & Conduit (E-LITE / E-CONDUIT) -->
+    <rect x="82" y="88" width="18" height="18" fill="none" stroke="#F59E0B" stroke-width="1.3"/>
+    <line x1="82" y1="88" x2="100" y2="106" stroke="#F59E0B" stroke-width="1"/>
+    <line x1="100" y1="88" x2="82" y2="106" stroke="#F59E0B" stroke-width="1"/>
+
+    <rect x="198" y="88" width="18" height="18" fill="none" stroke="#F59E0B" stroke-width="1.3"/>
+    <line x1="198" y1="88" x2="216" y2="106" stroke="#F59E0B" stroke-width="1"/>
+    <line x1="216" y1="88" x2="198" y2="106" stroke="#F59E0B" stroke-width="1"/>
+
+    <polyline points="91,106 91,175 198,175 198,106" fill="none" stroke="#818CF8" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+    <!-- Dimension Tag -->
+    <line x1="35" y1="224" x2="265" y2="224" stroke="#64748B" stroke-width="1"/>
+    <rect x="122" y="216" width="56" height="15" rx="3" fill="#182032"/>
+    <text x="150" y="227" text-anchor="middle" font-family="'Consolas', monospace" font-size="9" fill="#38BDF8">13.00 m</text>
+
+    <!-- Live Status Pill -->
+    <rect x="16" y="232" width="102" height="22" rx="11" fill="#13221D" stroke="#10B981" stroke-width="1"/>
+    <circle cx="29" cy="243" r="3.5" fill="#10B981"/>
+    <text x="38" y="246.5" font-family="'Consolas', monospace" font-size="9.5" font-weight="bold" fill="#34D399">QA/QC PASS</text>
+  </g>
+
+  <!-- Left Brand Emblem -->
+  <g transform="translate(56, 54)">
+    <rect x="0" y="0" width="68" height="68" rx="16" fill="url(#accentGrad)"/>
+    <rect x="4" y="4" width="60" height="60" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.2"/>
+    <!-- Crosshair + AI -->
+    <line x1="34" y1="9" x2="34" y2="16" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="34" y1="52" x2="34" y2="59" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="9" y1="34" x2="16" y2="34" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="52" y1="34" x2="59" y2="34" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="34" y="42" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="24" font-weight="900" fill="#FFFFFF" letter-spacing="1">AI</text>
+  </g>
+
+  <!-- Main Title & Tagline -->
+  <g transform="translate(142, 60)">
+    <text x="0" y="26" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" fill="#F8FAFC" letter-spacing="0.4">CAD AI STUDIO</text>
+    <rect x="292" y="2" width="58" height="26" rx="6" fill="#0F2744" stroke="#38BDF8" stroke-width="1.4"/>
+    <text x="321" y="20" text-anchor="middle" font-family="'Consolas', monospace" font-size="14" font-weight="800" fill="#38BDF8">PRO</text>
+
+    <text x="0" y="57" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="500" fill="#94A3B8">
+      Autonomous Multi-Disciplinary AI Copilot for Autodesk AutoCAD &amp; Civil 3D
+    </text>
+  </g>
+
+  <!-- Gradient Divider -->
+  <rect x="56" y="146" width="730" height="1.5" fill="url(#cyanLine)"/>
+
+  <!-- Feature Badges Row 1 -->
+  <g transform="translate(56, 170)" font-family="'Consolas', 'Segoe UI', monospace" font-size="12" font-weight="600">
+    <rect x="0" y="0" width="184" height="30" rx="7" fill="#181D29" stroke="#2D374E" stroke-width="1"/>
+    <text x="92" y="19" text-anchor="middle" fill="#38BDF8">AutoCAD 2020 – 2026+</text>
+
+    <rect x="196" y="0" width="188" height="30" rx="7" fill="#181D29" stroke="#2D374E" stroke-width="1"/>
+    <text x="290" y="19" text-anchor="middle" fill="#A5B4FC">Dual .NET 4.7.2 &amp; .NET 8</text>
+
+    <rect x="396" y="0" width="184" height="30" rx="7" fill="#181D29" stroke="#2D374E" stroke-width="1"/>
+    <text x="488" y="19" text-anchor="middle" fill="#34D399">6 Regional Code Profiles</text>
+
+    <rect x="592" y="0" width="148" height="30" rx="7" fill="#181D29" stroke="#2D374E" stroke-width="1"/>
+    <text x="666" y="19" text-anchor="middle" fill="#FBBF24">Bilingual EN / AR</text>
+  </g>
+
+  <!-- Feature Badges Row 2 -->
+  <g transform="translate(56, 214)" font-family="'Segoe UI', system-ui, sans-serif" font-size="12" fill="#CBD5E1">
+    <text x="0" y="18">⚡ OpenRouter Free / Gemini / OpenAI</text>
+    <text x="274" y="18">📐 Self-Healing AutoLISP</text>
+    <text x="478" y="18">📊 Zero-API BOQ, QA/QC &amp; Survey</text>
+  </g>
+
+  <!-- Author Footer Strip -->
+  <g transform="translate(56, 266)">
+    <rect x="0" y="0" width="380" height="34" rx="8" fill="#0D1119" stroke="#232B3E" stroke-width="1"/>
+    <circle cx="18" cy="17" r="4" fill="#38BDF8"/>
+    <text x="32" y="21.5" font-family="'Consolas', monospace" font-size="12.5" font-weight="bold" fill="#E2E8F0">
+      Engineered by <tspan fill="#38BDF8">Eng. Michael Elmashat</tspan>
+    </text>
+  </g>
+</svg>
